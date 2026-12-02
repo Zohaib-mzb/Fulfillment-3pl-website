@@ -40,8 +40,8 @@
     "blob": "d25472fea626cda1e7fe2c67368fa618e601e449"
   },
   "src/pages/careers/[slug].astro": {
-    "date": "2026-12-02T01:38:00.000Z",
-    "blob": "f22479094caf0bd861c3974202ce0fc3a07ba81a"
+    "date": "2026-12-02T01:47:24.000Z",
+    "blob": "8e015e90c44676f8f56b9cd3d5c502437c3f4ea8"
   },
   "src/pages/careers/index.astro": {
     "date": "2026-11-21T02:12:16.000Z",
@@ -68,8 +68,8 @@
     "blob": "e64dafdd4f76494f0d852abfaf0e9fb7e7e97210"
   },
   "src/pages/get-a-quote.astro": {
-    "date": "2026-12-02T01:38:00.000Z",
-    "blob": "cd963afd890986229783a6be3bbd0141263485b3"
+    "date": "2026-12-02T01:47:24.000Z",
+    "blob": "b179d4fe33f54de3b103e3386113210087a51079"
   },
   "src/pages/how-it-works.astro": {
     "date": "2026-11-21T02:47:06.000Z",

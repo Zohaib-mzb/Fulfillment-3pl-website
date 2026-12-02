@@ -18,11 +18,14 @@ export const SITE = {
   valueProp:
     '3PL, fulfillment and same day final mile delivery across the GTA. Storage, pick and pack, same day and next day delivery, rush and scheduled runs, B2B drops and returns, from one Toronto team with no minimum volume.',
   email: 'info@kinematicstech.ca',
-  /** Readable phone, shown on pages. Leave empty to hide the phone everywhere (pages + schema). */
-  phone: '+1 (705) 218-1056',
+  /** Business line for calls and enquiries: header, footer, contact, legal pages, schema. Leave empty to hide it everywhere. */
+  businessPhone: '+1 (437) 665-9457',
   /** Same number in E.164, used for tel: links and schema. */
-  phoneE164: '+17052181056',
-  /** WhatsApp number (digits only) for wa.me links; all site forms send here. */
+  businessPhoneE164: '+14376659457',
+  /** Recruiting line, shown only on careers and drive with us pages and their forms. */
+  recruitingPhone: '+1 (705) 218-1056',
+  recruitingPhoneE164: '+17052181056',
+  /** Recruiting number (digits only) for wa.me links; the contact, careers and driver forms send here. */
   whatsapp: '17052181056',
   /** Opening hours (Toronto time). Shown on Contact and in the footer; emitted as openingHoursSpecification. */
   hours: [
@@ -58,12 +61,13 @@ export const SITE = {
 /** True while a config value is still a [placeholder]. */
 export const isPlaceholder = (v: string | null | undefined) => !v || /^\[.*\]$/.test(v.trim());
 
-export const hasPhone = () => !isPlaceholder(SITE.phone);
+export const hasPhone = () => !isPlaceholder(SITE.businessPhone);
 /** Profile URLs for schema `sameAs`: only real https URLs that are set. */
 export const sameAsUrls = (): string[] =>
   [SITE.socials.linkedin, SITE.googleBusinessProfile].filter((u) => !isPlaceholder(u) && /^https:\/\/[^\s]+$/.test(u.trim())).map((u) => u.trim());
 
-export const phoneHref = () => (hasPhone() ? `tel:${SITE.phoneE164}` : null);
+export const phoneHref = () => (hasPhone() ? `tel:${SITE.businessPhoneE164}` : null);
+export const recruitingPhoneHref = () => `tel:${SITE.recruitingPhoneE164}`;
 
 /**
  * Feature flags. Proof components (stats, logos, testimonials) are built but hidden

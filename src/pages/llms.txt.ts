@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
     '- Every delivery: live SMS and email tracking for the recipient, photo proof of delivery, signature on request',
     '- Labels and integrations: Kinematics shipping labels and a daily manifest; Shopify (primary; App Store app coming soon), WooCommerce, BigCommerce, CSV upload; API coming soon',
     '- Pricing: custom quotes only; no published rates',
-    `- Contact: ${SITE.email}${hasPhone() ? `, ${SITE.phone} (${SITE.phoneE164})` : ''}`,
+    `- Contact: ${SITE.email}${hasPhone() ? `, ${SITE.businessPhone} (${SITE.businessPhoneE164})` : ''}`,
     `- Hours: ${SITE.hours.map((h) => `${h.label} ${h.time}`).join('; ')} (${SITE.hoursNote})`,
     '',
     '## Services',

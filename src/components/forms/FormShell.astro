@@ -5,9 +5,8 @@
  * form opens a wa.me chat with the message typed. Without JS all forms post to /api/submit.
  */
 import type { FormId } from '@/lib/forms';
-import { SITE, phoneHref } from '@/config/site';
+import { SITE, phoneHref, recruitingPhoneHref } from '@/config/site';
 const wa = `https://wa.me/${SITE.whatsapp}`;
-const tel = phoneHref();
 /** The quote form sends by email; the rest open a chat. */
 interface Props { form: FormId; submitLabel?: string; successTitle?: string; steps?: boolean; class?: string; enctype?: 'multipart/form-data' | 'application/x-www-form-urlencoded'; successText?: string;
   /** WebMCP declarative API: registers the form as a tool for in-browser agents. Both must be set. */
@@ -16,6 +15,8 @@ const { form, submitLabel = 'Send', successTitle = 'Thanks, it’s in.', steps =
   successText = 'A real person on our team will reply within one business day.', toolname, tooldescription } = Astro.props;
 /** The quote form sends by email; the rest open a chat. */
 const byEmail = form === 'quote';
+/** Contact shows the business line; careers and driver forms show the recruiting line. */
+const [tel, phone] = form === 'contact' ? [phoneHref(), SITE.businessPhone] : [recruitingPhoneHref(), SITE.recruitingPhone];
 /** Fallback recipient (FORM_TO_EMAIL at build time, else the site email). */
 const mailTo = import.meta.env.FORM_TO_EMAIL || process.env.FORM_TO_EMAIL || SITE.email;
 ---
@@ -89,7 +90,7 @@ const mailTo = import.meta.env.FORM_TO_EMAIL || process.env.FORM_TO_EMAIL || SIT
 </form>
 {byEmail
   ? <p class="mt-4 text-slate">Prefer email? Write to <a href={`mailto:${SITE.email}`} class="link">{SITE.email}</a>.</p>
-  : tel && <p class="mt-4 text-slate">Call or text: <a href={tel} class="link">{SITE.phone}</a></p>}
+  : tel && <p class="mt-4 text-slate">Call or text: <a href={tel} class="link">{phone}</a></p>}
 
 <script>
   import { enhanceForms } from './form-enhance';

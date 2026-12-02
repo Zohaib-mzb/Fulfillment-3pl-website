@@ -17,7 +17,7 @@ const linkedin = sameAsUrls().find((u) => u === SITE.socials.linkedin.trim());
           <span class="font-semibold text-white">{SITE.legalName}</span>
           <span>{SITE.address.streetAddress && <>{SITE.address.streetAddress}, </>}{SITE.address.locality}, {SITE.address.regionName}{SITE.address.postalCode && <> {SITE.address.postalCode}</>}</span>
           <a href={`mailto:${SITE.email}`} class="text-white underline decoration-teal decoration-2">{SITE.email}</a>
-          {tel && <a href={tel} class="text-white underline decoration-teal decoration-2">{SITE.phone}</a>}
+          {tel && <a href={tel} class="text-white underline decoration-teal decoration-2">{SITE.businessPhone}</a>}
         </address>
         <div class="mt-5 text-[#C9D2DC]">
           <p class="font-semibold text-white">Hours ({SITE.hoursNote})</p>

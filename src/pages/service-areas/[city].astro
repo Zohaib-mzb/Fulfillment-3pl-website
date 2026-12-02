@@ -69,7 +69,7 @@ const nearby = CITIES.filter((x) => c.nearby.includes(x.slug));
     <FAQ items={c.faqs} title={`What do brands ask about delivery in ${c.name}?`} />
     <div class="mt-12 rounded-card border border-slate-line p-6 sm:p-8">
       <h2 class="text-xl">How do I contact Kinematics about {c.name} deliveries?</h2>
-      <p class="mt-2 text-slate">{SITE.legalName} · {SITE.address.locality}, {SITE.address.regionName} · <a href={`mailto:${SITE.email}`} class="link">{SITE.email}</a>{hasPhone() && <> · <a href={phoneHref()!} class="link">{SITE.phone}</a></>}</p>
+      <p class="mt-2 text-slate">{SITE.legalName} · {SITE.address.locality}, {SITE.address.regionName} · <a href={`mailto:${SITE.email}`} class="link">{SITE.email}</a>{hasPhone() && <> · <a href={phoneHref()!} class="link">{SITE.businessPhone}</a></>}</p>
       <p class="mt-1 text-slate">Also delivering in {nearby.map((n, i) => <>{i > 0 && ', '}<a href={`/service-areas/${n.slug}`} class="link">{n.name}</a></>)}.</p>
     </div>
   </section>

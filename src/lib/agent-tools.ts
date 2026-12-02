@@ -25,7 +25,7 @@ export const serviceAreas = () => CITIES.map((c) => ({ name: c.name, url: u(`/se
 export const contact = () => ({
   company: SITE.legalName,
   email: SITE.email,
-  ...(hasPhone() ? { phone: SITE.phoneE164 } : {}),
+  ...(hasPhone() ? { phone: SITE.businessPhoneE164 } : {}),
   hours: SITE.hours.map((h) => `${h.label}: ${h.time}`),
   timeZone: 'America/Toronto',
   city: `${SITE.address.locality}, ${SITE.address.regionName}`,

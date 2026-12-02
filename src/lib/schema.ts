@@ -15,7 +15,7 @@ const LB_ID = `${SITE.url}/#localbusiness`;
 
 const sameAs = sameAsUrls;
 
-const telephone = () => (isPlaceholder(SITE.phone) ? undefined : SITE.phoneE164);
+const telephone = () => (isPlaceholder(SITE.businessPhone) ? undefined : SITE.businessPhoneE164);
 
 export const postalAddress = () => ({
   '@type': 'PostalAddress',
