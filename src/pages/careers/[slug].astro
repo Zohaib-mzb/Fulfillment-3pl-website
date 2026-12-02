@@ -73,7 +73,7 @@ const description = `${d.summary} ${plainBody}`;
       <div class="card">
         <h2 id="apply-title" class="text-2xl">Apply</h2>
         <p class="mt-2 text-slate">Or email your CV to <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Application: ${d.title}`)}`} class="link">{SITE.email}</a>.</p>
-        <FormShell form="careers" submitLabel="Send application" class="mt-6" successTitle="Thanks, application received." successText="We read every application and will contact you if your experience is a fit.">
+        <FormShell form="careers" class="mt-6" successText="We read every application and will contact you if your experience is a fit.">
           <input type="hidden" name="role" value={d.title} />
           <div class="grid gap-5">
             <Field name="name" label="Full name" required autocomplete="name" />
@@ -81,8 +81,8 @@ const description = `${d.summary} ${plainBody}`;
             <Field name="phone" label="Phone" type="tel" required autocomplete="tel" />
             {isDriver && <Field name="licence" label="Ontario licence class" placeholder="e.g. G or DZ" />}
             <Field name="location" label="Where do you live?" hint="Neighbourhood or city is enough." autocomplete="address-level2" />
-            <Field name="resume" label="CV / resumé" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hint="PDF or Word, up to 4 MB." />
             <TextArea name="message" label="Tell us a little about yourself" rows={4} />
+            <p class="text-sm text-slate">You can attach your resume in the WhatsApp chat.</p>
             <p class="text-sm text-slate">We use your details only to assess your application. See our <a href="/privacy" class="link">privacy policy</a>. Accommodations are available on request throughout the hiring process.</p>
           </div>
         </FormShell>

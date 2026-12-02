@@ -19,9 +19,11 @@ export const SITE = {
     '3PL, fulfillment and same day final mile delivery across the GTA. Storage, pick and pack, same day and next day delivery, rush and scheduled runs, B2B drops and returns, from one Toronto team with no minimum volume.',
   email: 'info@kinematicstech.ca',
   /** Readable phone, shown on pages. Leave empty to hide the phone everywhere (pages + schema). */
-  phone: '(437) 665 9457',
+  phone: '+1 (705) 218-1056',
   /** Same number in E.164, used for tel: links and schema. */
-  phoneE164: '+14376659457',
+  phoneE164: '+17052181056',
+  /** WhatsApp number (digits only) for wa.me links; all site forms send here. */
+  whatsapp: '17052181056',
   /** Opening hours (Toronto time). Shown on Contact and in the footer; emitted as openingHoursSpecification. */
   hours: [
     { label: 'Monday to Friday', time: '9am to 6pm', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },

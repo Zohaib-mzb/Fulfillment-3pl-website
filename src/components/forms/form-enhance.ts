@@ -2,7 +2,7 @@
  * Progressive enhancement for site forms (forms work as plain HTML posts without this).
  * - inline validation with accessible error messages
  * - multi-step navigation for forms with [data-steps]
- * - fetch submission, success state and conversion events (analytics only after consent)
+ * - WhatsApp send: a valid form opens wa.me with the full message typed, then a success state and conversion event (analytics only after consent)
  */
 declare global {
   interface Window { kinTrack?: (name: string, props?: Record<string, unknown>) => void }
@@ -97,7 +97,7 @@ function fieldLabel(form: HTMLFormElement, el: Element & { name: string; id: str
 }
 
 /** "Field: value" lines for every filled field, skipping hidden, honeypot and file inputs. */
-function emailLines(form: HTMLFormElement) {
+function messageLines(form: HTMLFormElement) {
   const rows: [string, string][] = [];
   const seen = new Set<string>();
   form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input[name], select[name], textarea[name]').forEach((el) => {
@@ -113,50 +113,18 @@ function emailLines(form: HTMLFormElement) {
   return rows;
 }
 
-const SUBJECTS: Record<string, (v: (k: string) => string) => string> = {
-  quote: (v) => `Quote request: ${v('company') || v('name')}`,
-  contact: (v) => `Contact: ${v('name')}`,
-  careers: (v) => `Job application: ${v('name')}`,
-  driver: (v) => `Driver application: ${v('name')}`,
-};
+const FORM_NAMES: Record<string, string> = { quote: 'quote', contact: 'contact', careers: 'job application', driver: 'driver application' };
 
-/** Form could not be sent by the server: hand the person a ready email instead of an error. */
-function showFallback(form: HTMLFormElement) {
-  const to = form.dataset.mailTo || 'info@kinematicstech.ca';
+/** wa.me link with the whole form typed as one message. */
+function whatsappUrl(form: HTMLFormElement) {
   const fd = new FormData(form);
-  const v = (k: string) => String(fd.get(k) || '').trim();
-  const subject = (SUBJECTS[form.dataset.kinForm!] ?? (() => 'Website enquiry'))(v);
-  const date = new Date().toLocaleString('en-CA', { timeZone: 'America/Toronto', dateStyle: 'long', timeStyle: 'short' });
-  const body = [...emailLines(form).map(([k, val]) => `${k}: ${val}`), '', `Page: ${location.href.split('#')[0]}`, `Date: ${date} (Toronto time)`].join('\n');
-  const enc = encodeURIComponent;
-  // Keep the mailto link under about 1,800 characters (some mail apps cut longer links).
-  let short = body;
-  const mailto = () => `mailto:${to}?subject=${enc(subject)}&body=${enc(short)}`;
-  while (mailto().length > 1800 && short.length > 200) short = short.slice(0, Math.floor(short.length * 0.9));
-  if (short !== body) short += '\n[Shortened. Use Copy details on the website for the full text.]';
-  while (mailto().length > 1800) short = short.slice(0, -50);
-  const panel = form.querySelector<HTMLElement>('[data-form-fallback]')!;
-  const gmail = panel.querySelector<HTMLAnchorElement>('[data-fallback-gmail]')!;
-  const app = panel.querySelector<HTMLAnchorElement>('[data-fallback-mailto]')!;
-  gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject)}&body=${enc(body.slice(0, 6000))}`;
-  app.href = mailto();
-  if (matchMedia('(pointer: coarse)').matches) app.parentElement!.prepend(app);
-  if (form.querySelector('input[type="file"]')) panel.querySelector<HTMLElement>('[data-fallback-resume]')!.hidden = false;
-  const copy = panel.querySelector<HTMLButtonElement>('[data-fallback-copy]')!;
-  const st = panel.querySelector<HTMLElement>('[data-fallback-status]')!;
-  copy.onclick = async () => {
-    const text = `To: ${to}\nSubject: ${subject}\n\n${body}`;
-    try { await navigator.clipboard.writeText(text); } catch {
-      const ta = Object.assign(document.createElement('textarea'), { value: text });
-      panel.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
-    }
-    st.textContent = `Copied. Paste it into an email to ${to}.`;
-  };
-  Array.from(form.children).forEach((c) => { if (c !== panel) (c as HTMLElement).hidden = true; });
-  panel.classList.remove('hidden');
-  panel.focus();
-  window.kinTrack?.('form_fallback', { form: form.dataset.kinForm });
+  const name = FORM_NAMES[form.dataset.kinForm!] ?? 'website';
+  const role = String(fd.get('role') || '').trim();
+  const lines = [`New ${name} request from kinematicstech.ca`, ...(role ? [`Role: ${role}`] : []), ...messageLines(form).map(([k, v]) => `${k}: ${v}`)];
+  return `https://wa.me/${form.dataset.wa || '17052181056'}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
+
+const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches;
 
 /** Prefill from the URL (start_quote links): text fields, selects and choices by name. Never consent. */
 function prefill(form: HTMLFormElement) {
@@ -181,14 +149,13 @@ export function enhanceForms() {
     const steps = form.hasAttribute('data-steps') ? setupSteps(form) : null;
     const status = form.querySelector<HTMLElement>('[data-form-status]')!;
     const formError = form.querySelector<HTMLElement>('[data-form-error]')!;
-    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
 
     form.addEventListener('input', (e) => {
       const el = e.target as HTMLInputElement;
       if (el.name && el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) setError(form, el.name, '');
     });
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       formError.classList.add('hidden');
       if (steps?.advance()) return;
@@ -197,39 +164,18 @@ export function enhanceForms() {
         if (steps && bad) { steps.show(Math.max(0, steps.stepOf(bad))); validateScope(form, form); }
         return;
       }
-      submit.disabled = true;
-      const original = submit.textContent;
-      submit.textContent = 'Sending…';
-      status.textContent = 'Sending your form.';
-      try {
-        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        const json = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: Record<string, string>; message?: string };
-        if (res.ok && json.ok) {
-          window.kinTrack?.(EVENTS[form.dataset.kinForm!] ?? 'form_submit', { form: form.dataset.kinForm });
-          Array.from(form.children).forEach((c) => { if (!(c as HTMLElement).hasAttribute('data-form-success')) (c as HTMLElement).hidden = true; });
-          const ok = form.querySelector<HTMLElement>('[data-form-success]')!;
-          ok.classList.remove('hidden');
-          ok.focus();
-          status.textContent = 'Sent. Thank you.';
-          return;
-        }
-        if (res.status === 422 && json.errors) {
-          Object.entries(json.errors).forEach(([k, v]) => setError(form, k, v));
-          const first = form.querySelector<HTMLElement>('[aria-invalid="true"]');
-          if (steps && first) steps.show(Math.max(0, steps.stepOf(first)));
-          first?.focus();
-          formError.textContent = json.message || 'Please check the highlighted fields and try again.';
-          formError.classList.remove('hidden');
-          return;
-        }
-        // Sending failed (email not configured, server error, rate limit): offer the email fallback.
-        showFallback(form);
-      } catch {
-        showFallback(form);
-      } finally {
-        submit.disabled = false;
-        submit.textContent = original;
-      }
+      const url = whatsappUrl(form);
+      window.kinTrack?.(EVENTS[form.dataset.kinForm!] ?? 'form_submit', { form: form.dataset.kinForm, channel: 'whatsapp' });
+      Array.from(form.children).forEach((c) => { if (!(c as HTMLElement).hasAttribute('data-form-success')) (c as HTMLElement).hidden = true; });
+      const ok = form.querySelector<HTMLElement>('[data-form-success]')!;
+      ok.querySelector<HTMLAnchorElement>('[data-wa-again]')!.href = url;
+      ok.classList.remove('hidden');
+      ok.focus();
+      status.textContent = 'Opening WhatsApp with your message.';
+      // Mobile: hand over to the WhatsApp app. Desktop: WhatsApp Web in a new tab (same tab if the popup is blocked).
+      if (isMobile()) { window.location.href = url; return; }
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null; else window.location.href = url;
     });
   });
 }

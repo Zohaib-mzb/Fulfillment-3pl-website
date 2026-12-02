@@ -39,7 +39,7 @@ const steps = ['Your company', 'Volume and services', 'Current setup'];
       </div>
 
       <div class="card">
-        <FormShell form="quote" submitLabel="Get my custom quote" steps toolname="request_quote" tooldescription="Request a custom quote from Kinematics for 3PL warehousing, fulfillment and same day or next day delivery in the Greater Toronto Area. The team replies by email, usually within one business day." successTitle="Thanks, your quote request is in." successText="We will review your details and reply with a plan and custom quote, usually within one business day.">
+        <FormShell form="quote" steps toolname="request_quote" tooldescription="Request a custom quote from Kinematics for 3PL warehousing, fulfillment and same day or next day delivery in the Greater Toronto Area. The team replies by email, usually within one business day." successText="We will review your details and reply with a plan and custom quote, usually within one business day.">
           <div class="mb-6" aria-hidden="true">
             <div class="flex items-center gap-2">
               {steps.map((_, i) => <span data-step-dot class="h-1.5 flex-1 rounded-full bg-slate-line data-[active]:bg-teal" data-active={i === 0 ? '' : undefined}></span>)}
