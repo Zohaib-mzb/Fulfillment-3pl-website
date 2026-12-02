@@ -9,7 +9,6 @@ import Choices from '@/components/forms/Choices.astro';
 import Consent from '@/components/forms/Consent.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { MONTHLY_ORDERS, SERVICES_NEEDED, CURRENT_CARRIERS } from '@/lib/forms';
-import { SITE } from '@/config/site';
 
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Get a quote', href: '/get-a-quote' }];
 const steps = ['Your company', 'Volume and services', 'Current setup'];
@@ -35,11 +34,10 @@ const steps = ['Your company', 'Volume and services', 'Current setup'];
             <li class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-teal-ink"><Icon name={x.i as any} /></span><span><span class="block font-semibold">{x.t}</span><span class="text-slate">{x.d}</span></span></li>
           ))}
         </ul>
-        <p class="mt-8 text-slate">Prefer email? Write to <a href={`mailto:${SITE.email}`} class="link">{SITE.email}</a>.</p>
       </div>
 
       <div class="card">
-        <FormShell form="quote" steps toolname="request_quote" tooldescription="Request a custom quote from Kinematics for 3PL warehousing, fulfillment and same day or next day delivery in the Greater Toronto Area. The team replies by email, usually within one business day." successText="We will review your details and reply with a plan and custom quote, usually within one business day.">
+        <FormShell form="quote" submitLabel="Get my custom quote" steps toolname="request_quote" tooldescription="Request a custom quote from Kinematics for 3PL warehousing, fulfillment and same day or next day delivery in the Greater Toronto Area. The team replies by email, usually within one business day." successTitle="Thanks, your quote request is in." successText="We will review your details and reply with a plan and custom quote, usually within one business day.">
           <div class="mb-6" aria-hidden="true">
             <div class="flex items-center gap-2">
               {steps.map((_, i) => <span data-step-dot class="h-1.5 flex-1 rounded-full bg-slate-line data-[active]:bg-teal" data-active={i === 0 ? '' : undefined}></span>)}

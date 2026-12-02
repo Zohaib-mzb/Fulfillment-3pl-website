@@ -40,44 +40,44 @@
     "blob": "d25472fea626cda1e7fe2c67368fa618e601e449"
   },
   "src/pages/careers/[slug].astro": {
-    "date": "2026-11-21T02:47:06.000Z",
-    "blob": "62bcec718cf360638ab0f37714c7bbd54180d111"
+    "date": "2026-12-02T01:38:00.000Z",
+    "blob": "f22479094caf0bd861c3974202ce0fc3a07ba81a"
   },
   "src/pages/careers/index.astro": {
     "date": "2026-11-21T02:12:16.000Z",
     "blob": "4a63b79d2e2761fd76c675aea912069fb65409c8"
   },
   "src/pages/contact.astro": {
-    "date": "2026-11-21T02:12:16.000Z",
-    "blob": "ae340aac8e0d481a9d5b8763a2deb6c63aa6817d"
+    "date": "2026-12-02T01:38:00.000Z",
+    "blob": "7544ab0d19766eb801a020215755875ba23bef38"
   },
   "src/pages/cookies.astro": {
     "date": "2026-11-21T02:12:16.000Z",
     "blob": "2bb403303117ea714d29877b17ff501b5b528ce5"
   },
   "src/pages/drive-with-us.astro": {
-    "date": "2026-11-21T02:12:16.000Z",
-    "blob": "c1d4b7fcabf2e603b00465eb1a8bf0f4a9826a42"
+    "date": "2026-12-02T01:38:00.000Z",
+    "blob": "4afa330976f2cd978dbbc4504c1bfdb4a4c36508"
   },
   "src/pages/ev-delivery.astro": {
-    "date": "2026-11-21T02:47:06.000Z",
-    "blob": "b801afa0fabf013cb2c6e7360f0914791b70b1d4"
+    "date": "2026-11-24T22:42:19.000Z",
+    "blob": "b6f22309a0efb7a9963ec6f6d7130f1a02f80e08"
   },
   "src/pages/faq.astro": {
     "date": "2026-11-21T02:47:06.000Z",
     "blob": "e64dafdd4f76494f0d852abfaf0e9fb7e7e97210"
   },
   "src/pages/get-a-quote.astro": {
-    "date": "2026-11-23T02:03:38.000Z",
-    "blob": "0a805284131afc54aa7e2b5f605748c21989ce1e"
+    "date": "2026-12-02T01:38:00.000Z",
+    "blob": "cd963afd890986229783a6be3bbd0141263485b3"
   },
   "src/pages/how-it-works.astro": {
     "date": "2026-11-21T02:47:06.000Z",
     "blob": "b4e99dbdaca98b0187e0a549ed76baae2c733f96"
   },
   "src/pages/index.astro": {
-    "date": "2026-11-21T02:47:06.000Z",
-    "blob": "60c6c4c755aca4c1311f1cb19a83be8ad293c345"
+    "date": "2026-11-24T22:42:19.000Z",
+    "blob": "bc4339fbfcfaa115ae0ca4d83622ec64d0cca423"
   },
   "src/pages/industries/[slug].astro": {
     "date": "2026-11-21T02:12:16.000Z",
